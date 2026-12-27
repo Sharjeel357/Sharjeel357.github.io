@@ -129,10 +129,7 @@ header.top nav a:hover,header.top nav a.on{border-bottom-color:var(--ink)}
 .score{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .score span{border:2px solid #101114;border-radius:99px;padding:3px 13px;font-weight:600;font-size:14.5px}
 .play{margin-top:14px;background:#101114;color:#fff;border:0;border-radius:99px;padding:8px 20px;font-weight:700;font-size:15px}
-
-/* clipper */
-#clip{width:100%;display:block;touch-action:pan-y;cursor:grab;user-select:none}
-#clip:active{cursor:grabbing}
+ 
 
 .exp{background:var(--ink);color:var(--paper);padding:92px 0}
 .exp h2,.sk h2{margin:0 0 48px;font-weight:800;font-stretch:108%;font-size:clamp(34px,5vw,60px);letter-spacing:-.035em;line-height:1}
@@ -333,29 +330,6 @@ img,video,svg{max-width:100%}
   </div>
 </section>
 
-<section class="panel" style="--bg:#101114;--fg:#F2F1EC">
-  <div class="w in">
-    <div>
-      <p class="kind">Video AI <span class="soon">In progress</span></p>
-      <h2>AI Stream Clipper</h2>
-      <p>Paste a stream URL and get vertical 9:16 shorts with burned-in subtitles. It transcribes locally, finds strong moments with an LLM and crops around whoever is speaking.</p>
-      <p class="stack">Faster-Whisper · Ollama · MediaPipe · ffmpeg · yt-dlp</p>
-    </div>
-    <div class="viz">
-      <p class="hint">Drag the speaker. The 9:16 crop follows.</p>
-      <svg id="clip" viewBox="0 0 360 200" role="img" aria-label="A 16:9 stream frame with a vertical 9:16 crop that follows the speaker">
-        <rect x="2" y="2" width="356" height="196" rx="10" fill="#E8E9EE" stroke="#101114" stroke-width="3"/>
-        <g id="cropg"><rect x="132" y="2" width="96" height="196" fill="#FF5C8A" stroke="#101114" stroke-width="3"/></g>
-        <g id="spk"><circle cx="180" cy="78" r="26" fill="#fff" stroke="#101114" stroke-width="3"/><path d="M138 198c0-34 18-54 42-54s42 20 42 54z" fill="#fff" stroke="#101114" stroke-width="3"/></g>
-        <g id="subg"><rect x="146" y="166" width="68" height="14" rx="4" fill="#101114"/></g>
-        <text x="16" y="28" font-size="13" font-weight="700" fill="#101114">16:9 stream</text>
-        <text x="244" y="28" font-size="13" font-weight="700" fill="#101114">9:16 short</text>
-      </svg>
-      <small>The crop tracks the active speaker, with subtitles on top.</small>
-    </div>
-  </div>
-</section>
-
 </div>
 
 <section class="exp" id="experience" data-spy="experience">
@@ -521,25 +495,6 @@ pl.addEventListener('click',function(){
   timer=setInterval(function(){bars.forEach(function(b){b.style.setProperty('--h',(12+Math.random()*88)+'%')})},130);
 });
 
-/* stream clipper: drag the speaker, crop follows */
-var svg=$('#clip'),spk=$('#spk'),cg=$('#cropg'),sg=$('#subg'),px=180,cx=180,drag=false,vis=false,t0=performance.now();
-function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
-function draw(){
-  cx+=(px-cx)*0.14;var dx=clamp(cx-48,2,262)-132;
-  spk.setAttribute('transform','translate('+(px-180)+',0)');
-  cg.setAttribute('transform','translate('+dx+',0)');sg.setAttribute('transform','translate('+dx+',0)');
-}
-function loop(t){
-  if(!vis)return;
-  if(!drag&&!reduce)px=180+105*Math.sin((t-t0)/1300);
-  draw();requestAnimationFrame(loop);
-}
-function sx(e){var r=svg.getBoundingClientRect();return(e.clientX-r.left)/r.width*360}
-svg.addEventListener('pointerdown',function(e){drag=true;svg.setPointerCapture(e.pointerId);px=clamp(sx(e),40,320)});
-svg.addEventListener('pointermove',function(e){if(drag)px=clamp(sx(e),40,320)});
-svg.addEventListener('pointerup',function(){drag=false;t0=performance.now()-Math.asin(clamp((px-180)/105,-1,1))*1300});
-if('IntersectionObserver' in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)requestAnimationFrame(loop)}).observe(svg)}else{draw()}
-draw();
 })();
 </script>
 </body>
