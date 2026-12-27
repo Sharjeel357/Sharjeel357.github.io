@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sharjeel Hashmi, AI/ML Engineer</title>
-<meta name="description" content="Sharjeel Hashmi is an AI/ML engineer in Bengaluru. FinTech AI Fellow at HEPro, ex-CDAC Patna. LLM, NLP and computer vision projects built end to end.">
+<meta name="description" content="Sharjeel Hashmi is an AI/ML engineer in Bengaluru. Python Coding Mentor at CodeYoung, ex-CDAC Patna. LLM, NLP and computer vision projects built end to end.">
 <meta property="og:title" content="Sharjeel Hashmi, AI/ML Engineer">
 <meta property="og:description" content="Systems where the model reasons and the code calculates. Open to AI/ML roles in India.">
 <meta property="og:type" content="website">
@@ -51,7 +51,7 @@ body{position:relative;isolation:isolate;background:#f2f1ec}
 
 :root{--paper:#F2F1EC;--ink:#101114;--blue:#2B3FE8}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.55 'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -130,18 +130,6 @@ header.top nav a:hover,header.top nav a.on{border-bottom-color:var(--ink)}
 .score span{border:2px solid #101114;border-radius:99px;padding:3px 13px;font-weight:600;font-size:14.5px}
 .play{margin-top:14px;background:#101114;color:#fff;border:0;border-radius:99px;padding:8px 20px;font-weight:700;font-size:15px}
 
-/* mindmate */
-.seg{display:inline-flex;border:2px solid #101114;border-radius:99px;overflow:hidden;margin-bottom:16px}
-.seg button{background:#fff;border:0;padding:7px 16px;font-weight:700;font-size:14.5px}
-.seg button[aria-pressed=true]{background:#101114;color:#fff}
-.local{border:3px dashed #101114;border-radius:16px;padding:18px;transition:border-color .2s}
-.local b{display:block;font-size:14px;margin-bottom:12px}
-.local.out{border:3px solid #D62E4E}
-.chain{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;font-size:15px}
-.chain span{background:#101114;color:#fff;padding:7px 14px;border-radius:10px}
-.chain span.cloud{background:#D62E4E}
-.chain i{font-style:normal}
-
 /* clipper */
 #clip{width:100%;display:block;touch-action:pan-y;cursor:grab;user-select:none}
 #clip:active{cursor:grabbing}
@@ -175,6 +163,71 @@ header.top nav a:hover,header.top nav a.on{border-bottom-color:var(--ink)}
 .contact ul{display:flex;flex-wrap:wrap;gap:8px 30px;margin:40px 0 0;padding:0;list-style:none;font-weight:600}
 .contact .fine{margin:56px 0 0;font-size:15px;font-weight:500;opacity:.8;max-width:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Responsive polish */
+header.top nav a{border-radius:999px;padding:7px 10px;border:1px solid transparent;transition:background .18s,border-color .18s}
+header.top nav a:hover,header.top nav a.on{background:rgba(43,63,232,.09);border-color:rgba(43,63,232,.22);border-bottom-color:rgba(43,63,232,.22);color:#1828b7}
+.panel .in>div:first-child{min-width:0}
+.panel .in>div:first-child p,.panel .in>div:first-child h2{overflow-wrap:anywhere}
+.viz{min-width:0;max-width:100%}
+.tags button,.qs button{min-width:0;overflow-wrap:anywhere}
+.contact .w{min-width:0}
+.contact .mail{max-width:100%;overflow-wrap:anywhere;font-size:clamp(16px,4.1vw,58px)}
+@media(max-width:620px){
+ .w{padding-left:18px;padding-right:18px}
+ header.top{align-items:center;padding:12px 0}
+ header.top>a{font-size:15px}
+ header.top nav{width:100%;gap:6px;justify-content:space-between}
+ header.top nav a{font-size:13px;padding:6px 8px}
+ .hero{padding:34px 0 62px}
+ .hero h1{font-size:clamp(54px,16vw,88px)}
+ .hero .row{margin-top:34px}
+ .now{font-size:15px}
+ .now li{grid-template-columns:76px 1fr;gap:8px}
+ .panel{padding:58px 0}
+ .panel .in{gap:24px}
+ .panel .in>div:first-child{padding:20px!important}
+ .panel p{font-size:17px}
+ .viz{padding:16px}
+ .tags{grid-template-columns:1fr 1fr}
+ .ask button{padding:0 14px}
+ .bar-r{grid-template-columns:76px minmax(40px,1fr) 62px}
+ .exp,.sk{padding:64px 0}
+ .exp h2,.sk h2{margin-bottom:32px}
+ .job{padding:22px 0}
+ .contact{padding:68px 0 30px}
+ .contact ul{gap:12px 22px}
+}
+@media(min-width:621px) and (max-width:900px){
+ .w{padding-left:24px;padding-right:24px}
+ .intro{grid-template-columns:minmax(0,1fr) 220px;gap:24px}
+ .hero h1{font-size:clamp(64px,10vw,100px)}
+ .panel .in{gap:28px}
+}
+@media(min-width:901px){
+ .panel .in{gap:52px}
+ .hero{padding-top:58px}
+}
+
+
+/* Final layout safeguards */
+body{overflow-x:hidden}
+img,video,svg{max-width:100%}
+.panel .in>div,.job,.sk dl{min-width:0}
+@media(max-width:620px){
+ html{scroll-padding-top:112px}
+ .bar{padding-bottom:2px}
+ .hero .say{font-size:clamp(25px,7vw,32px)}
+ .me{max-width:210px}
+ .contact .mail{letter-spacing:-.045em}
+}
+@media(max-width:390px){
+ header.top nav a{font-size:12px;padding:5px 6px}
+ .w{padding-left:16px;padding-right:16px}
+ .tags{gap:7px}
+ .tags button{padding:10px;font-size:14px}
+}
+
 </style>
 </head>
 <body>
@@ -218,7 +271,7 @@ header.top nav a:hover,header.top nav a.on{border-bottom-color:var(--ink)}
 <section class="panel" id="chat" style="--bg:#2B3FE8;--fg:#fff">
   <div class="w in">
     <div>
-      <p class="kind">LLM · Data analytics · Final-year project</p>
+      <p class="kind">LLM · Data analytics · Personal project</p>
       <h2>CSV Financial Chatbot</h2>
       <p>Ask questions about real-estate portfolio data in plain English. The language model only turns your question into a query plan. Pandas runs it, so the same question always gives the same number.</p>
       <p>No LangChain, no vector database. The data is already structured, so a plain pipeline is faster and easier to explain.</p>
@@ -280,25 +333,6 @@ header.top nav a:hover,header.top nav a.on{border-bottom-color:var(--ink)}
   </div>
 </section>
 
-<section class="panel flip" style="--bg:#FF5C8A;--fg:#101114">
-  <div class="w in">
-    <div>
-      <p class="kind">Mental health AI · Privacy</p>
-      <h2>MindMate</h2>
-      <p>A wellness app that began with MentalBERT and the Gemini API. I rebuilt it as a fully local stack, so what people write never leaves their device.</p>
-      <p class="stack">MentalBERT · Ollama · Streamlit · SQLite</p>
-    </div>
-    <div class="viz">
-      <div class="seg" role="group" aria-label="Version">
-        <button aria-pressed="false" data-v="old">Original</button>
-        <button aria-pressed="true" data-v="new">Rebuilt</button>
-      </div>
-      <div class="local" id="mm"></div>
-      <small id="mmcap"></small>
-    </div>
-  </div>
-</section>
-
 <section class="panel" style="--bg:#101114;--fg:#F2F1EC">
   <div class="w in">
     <div>
@@ -328,7 +362,7 @@ header.top nav a:hover,header.top nav a.on{border-bottom-color:var(--ink)}
   <div class="w">
     <h2>Experience</h2>
     <div class="job">
-      <div class="d">June 2026 to now</div>
+      <div class="d">June to December 2026</div>
       <h3>FinTech AI Fellow<span>HEPro</span></h3>
       <ul>
         <li>Project-based fellowship in AI, machine learning, financial analytics and intelligent financial systems.</li>
@@ -486,15 +520,6 @@ pl.addEventListener('click',function(){
   pl.textContent='Stop';pl.setAttribute('aria-pressed','true');
   timer=setInterval(function(){bars.forEach(function(b){b.style.setProperty('--h',(12+Math.random()*88)+'%')})},130);
 });
-
-/* mindmate toggle */
-function mm(v){
-  $$('.seg button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===v)});
-  var box=$('#mm');
-  if(v==='old'){box.className='local out';box.innerHTML='<b>Your message leaves the device</b><div class="chain"><span>MentalBERT</span><i>→</i><span class="cloud">Gemini API (cloud)</span></div>';$('#mmcap').textContent='First version: MentalBERT combined with the Gemini API.'}
-  else{box.className='local';box.innerHTML='<b>Everything stays on your device</b><div class="chain"><span>Streamlit UI</span><i>→</i><span>Ollama</span><i>→</i><span>SQLite</span></div>';$('#mmcap').textContent='Rebuilt version: fully local, privacy-first.'}
-}
-$$('.seg button').forEach(function(b){b.addEventListener('click',function(){mm(b.getAttribute('data-v'))})});mm('new');
 
 /* stream clipper: drag the speaker, crop follows */
 var svg=$('#clip'),spk=$('#spk'),cg=$('#cropg'),sg=$('#subg'),px=180,cx=180,drag=false,vis=false,t0=performance.now();
