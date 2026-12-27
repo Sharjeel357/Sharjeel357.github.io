@@ -502,15 +502,6 @@ pl.addEventListener('click',function(){
   timer=setInterval(function(){bars.forEach(function(b){b.style.setProperty('--h',(12+Math.random()*88)+'%')})},130);
 });
 
-/* mindmate toggle */
-function mm(v){
-  $$('.seg button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===v)});
-  var box=$('#mm');
-  if(v==='old'){box.className='local out';box.innerHTML='<b>Your message leaves the device</b><div class="chain"><span>MentalBERT</span><i>→</i><span class="cloud">Gemini API (cloud)</span></div>';$('#mmcap').textContent='First version: MentalBERT combined with the Gemini API.'}
-  else{box.className='local';box.innerHTML='<b>Everything stays on your device</b><div class="chain"><span>Streamlit UI</span><i>→</i><span>Ollama</span><i>→</i><span>SQLite</span></div>';$('#mmcap').textContent='Rebuilt version: fully local, privacy-first.'}
-}
-$$('.seg button').forEach(function(b){b.addEventListener('click',function(){mm(b.getAttribute('data-v'))})});mm('new');
-
 /* stream clipper: drag the speaker, crop follows */
 var svg=$('#clip'),spk=$('#spk'),cg=$('#cropg'),sg=$('#subg'),px=180,cx=180,drag=false,vis=false,t0=performance.now();
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
