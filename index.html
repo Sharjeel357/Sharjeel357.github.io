@@ -51,7 +51,7 @@ body{position:relative;isolation:isolate;background:#f2f1ec}
 
 :root{--paper:#F2F1EC;--ink:#101114;--blue:#2B3FE8}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.55 'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -209,6 +209,25 @@ header.top nav a:hover,header.top nav a.on{background:rgba(43,63,232,.09);border
  .hero{padding-top:58px}
 }
 
+
+/* Final layout safeguards */
+body{overflow-x:hidden}
+img,video,svg{max-width:100%}
+.panel .in>div,.job,.sk dl{min-width:0}
+@media(max-width:620px){
+ html{scroll-padding-top:112px}
+ .bar{padding-bottom:2px}
+ .hero .say{font-size:clamp(25px,7vw,32px)}
+ .me{max-width:210px}
+ .contact .mail{letter-spacing:-.045em}
+}
+@media(max-width:390px){
+ header.top nav a{font-size:12px;padding:5px 6px}
+ .w{padding-left:16px;padding-right:16px}
+ .tags{gap:7px}
+ .tags button{padding:10px;font-size:14px}
+}
+
 </style>
 </head>
 <body>
@@ -252,7 +271,7 @@ header.top nav a:hover,header.top nav a.on{background:rgba(43,63,232,.09);border
 <section class="panel" id="chat" style="--bg:#2B3FE8;--fg:#fff">
   <div class="w in">
     <div>
-      <p class="kind">LLM · Data analytics · Final-year project</p>
+      <p class="kind">LLM · Data analytics · Personal project</p>
       <h2>CSV Financial Chatbot</h2>
       <p>Ask questions about real-estate portfolio data in plain English. The language model only turns your question into a query plan. Pandas runs it, so the same question always gives the same number.</p>
       <p>No LangChain, no vector database. The data is already structured, so a plain pipeline is faster and easier to explain.</p>
