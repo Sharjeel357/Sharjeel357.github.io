@@ -63,7 +63,7 @@ header.top{display:flex;justify-content:space-between;align-items:center;padding
 header.top nav{display:flex;gap:26px}
 header.top nav a{text-decoration:none;padding-bottom:2px;border-bottom:3px solid transparent}
 header.top nav a:hover,header.top nav a.on{border-bottom-color:var(--ink)}
-@media(max-width:620px){header.top nav a:nth-child(-n+2){display:none}}
+@media(max-width:620px){header.top{align-items:flex-start;gap:12px;flex-wrap:wrap}header.top nav{display:flex;flex-wrap:wrap;gap:8px 16px}header.top nav a{display:inline-block!important;font-size:14px}}
 
 .hero{padding:44px 0 90px}
 .intro{display:grid;grid-template-columns:1fr minmax(180px,300px);gap:40px;align-items:end}
@@ -169,7 +169,7 @@ header.top nav a:hover,header.top nav a.on{border-bottom-color:var(--ink)}
 
 .contact{background:var(--blue);color:#fff;padding:96px 0 40px}
 .contact p{font-size:clamp(24px,3vw,34px);font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:0 0 26px;max-width:24ch}
-.contact .mail{display:block;font-weight:850;font-stretch:112%;font-size:clamp(26px,6.4vw,84px);letter-spacing:-.04em;line-height:1;text-decoration:none;word-break:break-all}
+.contact .mail{display:block;font-weight:850;font-stretch:112%;font-size:clamp(22px,5.5vw,84px);letter-spacing:-.04em;line-height:1.12;text-decoration:none;overflow-wrap:anywhere;word-break:normal}
 .contact .mail:hover{text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:8px}
 .copy{margin-top:22px;background:#fff;color:var(--blue);border:0;border-radius:99px;padding:10px 22px;font-weight:700;font-size:16px}
 .contact ul{display:flex;flex-wrap:wrap;gap:8px 30px;margin:40px 0 0;padding:0;list-style:none;font-weight:600}
@@ -222,7 +222,7 @@ header.top nav a:hover,header.top nav a.on{border-bottom-color:var(--ink)}
       <h2>CSV Financial Chatbot</h2>
       <p>Ask questions about real-estate portfolio data in plain English. The language model only turns your question into a query plan. Pandas runs it, so the same question always gives the same number.</p>
       <p>No LangChain, no vector database. The data is already structured, so a plain pipeline is faster and easier to explain.</p>
-      <p>The box on the right is a small in-browser version of that idea. Ask it something.</p>
+      <p>The demo here is a small in-browser version of that idea. Ask it something.</p>
       <p class="stack">Python · Pandas · Groq API · Gradio · Plotly · RapidFuzz</p>
       <a class="go" href="https://github.com/Sharjeel357/ai-csv-financial-chatbot" target="_blank" rel="noopener">View the real code</a>
     </div>
@@ -244,9 +244,10 @@ header.top nav a:hover,header.top nav a.on{border-bottom-color:var(--ink)}
     <div>
       <p class="kind">Computer vision · Deep learning</p>
       <h2>Neurological Disorder Classification</h2>
-      <p>Four CNNs trained from scratch to spot brain hemorrhage, tumors, Alzheimer's and stroke in MRI and CT images. Each model learned from 8,000 to 15,000 images per class and reaches 85%+ accuracy after tuning and augmentation.</p>
+      <p>Four CNNs trained from scratch to classify brain hemorrhage, tumors, Alzheimer's and stroke in MRI and CT images. Model performance should be evaluated against a documented held-out test set before reporting accuracy.</p>
       <p>It runs live on Hugging Face.</p>
-      <p class="stack">TensorFlow · Python · Gradio · Hugging Face</p>
+      <p><a class="go" href="https://huggingface.co/spaces/sharjeel357/NeuroAI" target="_blank" rel="noopener">Open the live demo</a> · <a class="go" href="https://github.com/Sharjeel357/Neuro-AI-disease-classifier" target="_blank" rel="noopener">View the source code</a></p>
+      <p class="stack">PyTorch · Python · Gradio · Hugging Face</p>
     </div>
     <div class="viz">
       <p class="hint">Tap a condition.</p>
@@ -286,6 +287,7 @@ header.top nav a:hover,header.top nav a.on{border-bottom-color:var(--ink)}
       <h2>MindMate</h2>
       <p>A wellness app that began with MentalBERT and the Gemini API. I rebuilt it as a fully local stack, so what people write never leaves their device.</p>
       <p class="stack">MentalBERT · Ollama · Streamlit · SQLite</p>
+      <p><a class="go" href="https://github.com/Sharjeel357" target="_blank" rel="noopener">GitHub profile — MindMate source link pending confirmation</a></p>
     </div>
     <div class="viz">
       <div class="seg" role="group" aria-label="Version">
@@ -346,7 +348,7 @@ header.top nav a:hover,header.top nav a.on{border-bottom-color:var(--ink)}
       <div class="d">May to Dec 2025</div>
       <h3>Vocational AI Trainee<span>InternBee, AICTE-approved</span></h3>
       <ul>
-        <li>Three programs finished as top performer: Entrepreneurship 93%, IoT/AI/ML 98%, Artificial Intelligence 97%.</li>
+        <li>Completed three vocational programs in entrepreneurship, IoT/AI/ML and artificial intelligence.</li>
         <li>Real-time anomaly detection and IoT sensor integration for smart monitoring.</li>
       </ul>
     </div>
@@ -370,7 +372,7 @@ header.top nav a:hover,header.top nav a.on{border-bottom-color:var(--ink)}
     <div class="certs">
       <b>Education and certifications</b>
       <p>B.Tech CSE (AI &amp; ML), MACET Patna, Bihar Engineering University. CGPA 7.72, 2022 to 2026.</p>
-      <p>CDAC STT, AI and Data Science Using Python (Grade A) · InternBee: Artificial Intelligence (97%), IoT, AI and ML (98%), Entrepreneurship (93%) · Generative AI for Data Analytics · FinTech Foundations and Overview</p>
+      <p>CDAC STT, AI and Data Science Using Python (Grade A) · InternBee: Artificial Intelligence, IoT, AI and ML, Entrepreneurship · Generative AI for Data Analytics · FinTech Foundations and Overview</p>
     </div>
   </div>
 </section>
